@@ -8,6 +8,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -23,6 +24,10 @@ fun ContactAvatar(
     familyName: String,
     modifier: Modifier = Modifier
 ) {
+    val firstChars = remember {
+        "${name.take(1)}${familyName.take(1)}"
+    }
+
     Box(
         modifier = modifier,
         contentAlignment = Alignment.Center
@@ -40,7 +45,7 @@ fun ContactAvatar(
                 tint = Color.LightGray
             )
             Text(
-                text = "${name.take(1)}${familyName.take(1)}",
+                text = firstChars,
                 style = MaterialTheme.typography.titleMedium
             )
         }
