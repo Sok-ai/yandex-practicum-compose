@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -22,8 +23,10 @@ import com.example.yandexcompose.features.detail.ui.components.ContactInfoItem
 
 @Composable
 fun ContactDetailsScreen(modifier: Modifier = Modifier, contact: Contact) {
-    val fullName =
+
+    val fullName = remember(contact) {
         if (contact.surname != null) "${contact.name} ${contact.surname}" else contact.name
+    }
 
     Column(
         modifier = modifier
